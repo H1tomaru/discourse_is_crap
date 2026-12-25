@@ -62,7 +62,7 @@ after_initialize do
 
 		def show
 			#global if start
-			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till] && (!@target_user.suspended?)
+			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till]
 
 			#get cache
 			autozCache = self.class.cachedb[:autozCache].find.to_a.first
@@ -779,7 +779,7 @@ after_initialize do
 		def rentagama
 
 			#global if start
-			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till] && (!@target_user.suspended?)
+			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till]
 
 			#get cache
 			rentaCache = self.class.cachedb[:rentaCache].find.to_a.first
