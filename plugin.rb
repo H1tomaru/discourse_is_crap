@@ -61,6 +61,9 @@ after_initialize do
 		end
 
 		def show
+			#global if start
+			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till] && (!@target_user.suspended?)
+
 			#get cache
 			autozCache = self.class.cachedb[:autozCache].find.to_a.first
 
@@ -230,6 +233,9 @@ after_initialize do
 			end
 			
 			render json: { gamelist: autozCache[:gamelist] }
+
+			#global if end
+			end
 		end
 
 		def troikopoisk
@@ -529,6 +535,7 @@ after_initialize do
 		def feedbacks
 			@target_user = User.find_by_username(params[:username])
 
+			#global if start
 			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till] && (!@target_user.suspended? || current_user.username == 'H1tomaru')
 
 				feedbacks = { FEEDBACKS: [], MENOSHO: true, fbG: 0, fbN: 0, fbB: 0, fbBuG: 0, fbBuB: 0, fbARC: 0, uZar: params[:username] }
@@ -597,7 +604,7 @@ after_initialize do
 				#render fb
 				render json: feedbacks
 
-			end #first if end
+			end #global if end
 
 		end
 
@@ -770,6 +777,10 @@ after_initialize do
 		end
 
 		def rentagama
+
+			#global if start
+			if current_user && current_user[:trust_level] > 0 && !current_user[:silenced_till] && (!@target_user.suspended?)
+
 			#get cache
 			rentaCache = self.class.cachedb[:rentaCache].find.to_a.first
 
@@ -815,6 +826,9 @@ after_initialize do
 			end
 
 			render json: rentaCache
+
+			#global if end
+			end
 
 		end
 
